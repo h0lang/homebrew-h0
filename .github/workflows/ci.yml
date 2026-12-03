@@ -1,0 +1,60 @@
+name: Homebrew Linux tap
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-x64:
+    name: Linux x64 install, audit and formula checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HOMEBREW_IMAGE: ghcr.io/homebrew/brew@sha256:fb1f9e93d8e6fa3df3529c1de3c1979323005cae1e9ff9873f748f4d27506cbc
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # official v4
+        with:
+          persist-credentials: false
+      - name: Install, audit and test the released Linux formula
+        shell: bash
+        run: |
+          set -euo pipefail
+          trial_dir="${RUNNER_TEMP}/h0brew"
+          mkdir -p "$trial_dir"
+          chmod 0777 "$trial_dir"
+          docker run --rm --platform linux/amd64 --user 1000:1000 \
+            --mount "type=bind,src=${GITHUB_WORKSPACE},dst=/tap,readonly" \
+            --mount "type=bind,src=${trial_dir},dst=/work" \
+            --env HOMEBREW_NO_ANALYTICS=1 \
+            --env HOMEBREW_NO_AUTO_UPDATE=1 \
+            --env HOMEBREW_NO_INSTALL_FROM_API=1 \
+            --env HOMEBREW_NO_ENV_HINTS=1 \
+            --env HOMEBREW_NO_BOOTSNAP=1 \
+            --env HOMEBREW_DEVELOPER=1 \
+            --env HOMEBREW_CACHE=/work/cache \
+            --env HOMEBREW_LOGS=/work/logs \
+            --env HOMEBREW_TEMP=/work/tmp \
+            --env TMPDIR=/work/tmp \
+            --env TEMP=/work/tmp \
+            --env TMP=/work/tmp \
+            --env XDG_CONFIG_HOME=/work/config \
+            --env XDG_CACHE_HOME=/work/cache \
+            --env XDG_DATA_HOME=/work/data \
+            --env GIT_CONFIG_GLOBAL=/work/gitconfig \
+            --env GIT_CONFIG_NOSYSTEM=1 \
+            "$HOMEBREW_IMAGE" /bin/bash -euo pipefail -c '
+              mkdir -p /work/tmp /work/cache /work/logs /work/config /work/data
+              printf "[safe]\n\tdirectory = /tap\n" > /work/gitconfig
+              brew --version
+              brew tap h0lang/h0 file:///tap
+              brew install --formula h0lang/h0/h0-jq
+              brew audit --strict --formula h0lang/h0/h0-jq
+              brew test h0lang/h0/h0-jq
+            '
