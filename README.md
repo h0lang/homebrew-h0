@@ -8,14 +8,14 @@ Install with Homebrew:
 brew install h0lang/h0/h0-jq
 ~~~
 
-The formula downloads the versioned Linux executable from the official [h0-jq v0.2.3 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.3) and verifies its pinned SHA256. It installs the command as h0-jq, alongside any existing jq command.
+The formula downloads the versioned Linux executable from the official [h0-jq v0.2.4 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.4) and verifies its pinned SHA256. It installs the command as h0-jq, alongside any existing jq command.
 
 ~~~sh
 printf '%s\n' '{"z":1,"a":2}' | h0-jq -c keys
 # ["a","z"]
 ~~~
 
-The package version is **0.2.3**. The executable's legacy --version banner still prints **h0-jq 0.2.2**; use the release tag and checksum to identify the package. This distinction is also documented in the release notes.
+The package version and executable's --version banner both report **0.2.4**. This patch rejects malformed `--argjson` and `--slurpfile` values instead of silently truncating a value or binding null.
 
 ## Validation and support
 
