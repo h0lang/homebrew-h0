@@ -1,8 +1,8 @@
 class H0Jq < Formula
   desc "Native JSON query command-line tool written in H0"
   homepage "https://github.com/h0lang/h0-jq"
-  url "https://github.com/h0lang/h0-jq/releases/download/v0.2.3/h0-jq-linux-x64"
-  sha256 "eff423d2177f1ad5edf5f1559ee47e660af5e3dc8ab8c5bae54e9ff615d0a963"
+  url "https://github.com/h0lang/h0-jq/releases/download/v0.2.4/h0-jq-linux-x64"
+  sha256 "88f1d9a2864d429d590e8083294b15d75968d867b9b0f6e40a1c0ce840429b8d"
   license "Apache-2.0"
 
   depends_on arch: :x86_64
