@@ -1,6 +1,6 @@
 # H0 Homebrew tap
 
-A project-owned third-party tap for h0-jq JSON queries, h0-mcp local tools, h0-grep text search, h0-md Markdown conversion and h0-redis RESP2 storage on **Linux x86_64**.
+A project-owned third-party tap for h0-jq JSON queries, h0-mcp local tools, h0-grep text search, h0-md Markdown conversion, h0-redis RESP2 storage and h0-http REST fixtures on **Linux x86_64**.
 
 Install with Homebrew:
 
@@ -38,7 +38,7 @@ The formula pins [h0-mcp 0.1.5](https://github.com/h0lang/h0-mcp/releases/tag/v0
 
 For a client's stdio configuration, use the absolute executable path under `$(brew --prefix h0lang/h0/h0-mcp)/bin/h0-mcp`; see the [client setup guide](https://github.com/h0lang/h0-mcp#connect-an-mcp-client). Client runtimes remain separate from this native executable.
 
-Version 0.1.5 rejects malformed C ABI width lists such as `16` and `1,,4`. The formula test checks implementation version, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings in one session. The Linux CI installs and strictly audits all five formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
+Version 0.1.5 rejects malformed C ABI width lists such as `16` and `1,,4`. The formula test checks implementation version, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings in one session. The Linux CI installs and strictly audits all six formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
 
 ## Native text search
 
@@ -68,5 +68,16 @@ brew test h0lang/h0/h0-redis
 ~~~
 
 The formula pins [h0-redis 0.2.0](https://github.com/h0lang/h0-redis/releases/tag/v0.2.0) by SHA256. Without arguments it starts on a loopback ephemeral port and prints the port. The test owns only that temporary process: ten exact RESP comparisons cover PING/SET/GET, Hash fields and database selection/isolation. Startup and requests have timeouts; cleanup closes IO, sends TERM, waits up to five seconds, then escalates to KILL and reaps when needed. This formula adds no persistent service and does not run the full upstream server suite.
+
+## Native HTTP fixture
+
+~~~sh
+brew install h0lang/h0/h0-http
+brew test h0lang/h0/h0-http
+~~~
+
+The formula pins [h0-http 0.1.0](https://github.com/h0lang/h0-http/releases/tag/v0.1.0) by SHA256 and installs the released 40,911-byte Linux x64 executable as `h0-http`. Its bounded test starts one owned temporary process with port zero and a public test directory. Seven requests over `127.0.0.1` check health JSON, a static JSON file and missing/PUT/GET/DELETE/missing KV behavior, including exact bodies and both security headers. Proxy use and automatic HTTP retries are disabled. Loopback requests do not establish that the server binds only to loopback.
+
+Startup has a twelve-second timeout and each complete request/check has a five-second timeout. Cleanup uses the existing monotonic child-reaping pattern; no persistent service or port publishing is added. Actual installation, strict audit and formula-test completion in the pinned Homebrew container remain required before this candidate is called validated. This is not the full upstream HTTP, concurrency or security suite.
 
 These additions remain Linux x86_64 only. They do not provide macOS or ARM binaries, homebrew/core inclusion, or an external-adoption claim.
