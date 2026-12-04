@@ -1,6 +1,6 @@
 # H0 Homebrew tap
 
-A project-owned third-party tap for h0-jq JSON queries, h0-mcp local tools, h0-grep text search, h0-md Markdown conversion, h0-redis RESP2 storage and h0-http REST fixtures on **Linux x86_64**.
+A project-owned third-party tap for the H0 native compiler, h0-jq JSON queries, h0-mcp local tools, h0-grep text search, h0-md Markdown conversion, h0-redis RESP2 storage and h0-http REST fixtures on **Linux x86_64**.
 
 Install with Homebrew:
 
@@ -19,7 +19,7 @@ The package version and executable's --version banner both report **0.2.4**. Thi
 
 ## Validation and support
 
-The Linux-only CI uses a pinned official Homebrew Linux amd64 container to install each released executable, run strict audit and execute its formula checks. The jq checks cover array length, Unicode scalar length and sorted object keys; MCP checks are described below. These formulas install released executables rather than building from source.
+The Linux-only CI uses a pinned official Homebrew Linux amd64 container to install each released executable, run strict audit and execute its formula checks. The jq checks cover array length, Unicode scalar length and sorted object keys; MCP checks are described below. The six tool formulas install released executables rather than building from source. The compiler formula installs the released native toolchain bundle and uses it to compile its test programs.
 
 The released Windows and Linux binaries also passed the [12 key regressions associated with the fix](https://github.com/h0lang/h0-jq/pull/9). This tap's installation proof is containerized Linux only; it does not establish native macOS or native Windows support. Homebrew, its runtime and client dependencies are separate from the downloaded executable.
 
@@ -38,7 +38,7 @@ The formula pins [h0-mcp 0.1.5](https://github.com/h0lang/h0-mcp/releases/tag/v0
 
 For a client's stdio configuration, use the absolute executable path under `$(brew --prefix h0lang/h0/h0-mcp)/bin/h0-mcp`; see the [client setup guide](https://github.com/h0lang/h0-mcp#connect-an-mcp-client). Client runtimes remain separate from this native executable.
 
-Version 0.1.5 rejects malformed C ABI width lists such as `16` and `1,,4`. The formula test checks implementation version, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings in one session. The Linux CI installs and strictly audits all six formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
+Version 0.1.5 rejects malformed C ABI width lists such as `16` and `1,,4`. The formula test checks implementation version, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings in one session. The Linux CI installs and strictly audits all seven formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
 
 ## Native text search
 
@@ -81,3 +81,16 @@ The formula pins [h0-http 0.1.0](https://github.com/h0lang/h0-http/releases/tag/
 Startup has a twelve-second timeout and each complete request/check has a five-second timeout. Cleanup uses the existing monotonic child-reaping pattern; no persistent service or port publishing is added. Actual installation, strict audit and formula-test completion in the pinned Homebrew container remain required before this candidate is called validated. This is not the full upstream HTTP, concurrency or security suite.
 
 These additions remain Linux x86_64 only. They do not provide macOS or ARM binaries, homebrew/core inclusion, or an external-adoption claim.
+
+## Native H0 compiler
+
+~~~sh
+brew install h0lang/h0/h0
+brew test h0lang/h0/h0
+~~~
+
+The package version **0.1.1.2** identifies the [v0.1.1 native bundle, revision r2](https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-linux-x64-2026-12-03-r2.tar.gz); it is a packaging revision, not a new compiler language version. The formula verifies the archive SHA256 and preserves its CLI, native seed compiler, standard modules, source and examples under libexec. The r2 bundle source is pinned to [136025592b5df40ff230b6775ff55b956821168d](https://github.com/h0lang/h0/tree/136025592b5df40ff230b6775ff55b956821168d). It is separate from the independently versioned r10 standalone-tools bundle.
+
+The formula checks and compiles the bundled calendar, compares its complete 2026 output against Ruby Date, and compiles the unmodified Markdown example from the test working directory to exercise automatic installed std-module routing. A UTF-8 heading must produce exact HTML. These are source-defined checks pending actual installation, strict audit and formula-test completion; they do not establish support for all current-main grammar or backends. No compiler rebuild or Python/Node runtime is required for those native test commands, while Homebrew and POSIX shell utilities remain separate dependencies.
+
+This package remains Linux x86_64 only, with no persistent service, macOS/ARM support, homebrew/core inclusion or external-adoption claim. The existing CI job has a twenty-minute bound; individual checks have no separately measured seven-second guarantee.
