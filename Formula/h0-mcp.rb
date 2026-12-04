@@ -40,7 +40,7 @@ class H0Mcp < Formula
         params: { name: "h0_cabi_layout", arguments: { fields: " 1,\t4,\n8,\r8 " } } },
     ]
     payload = requests.map { |request| JSON.generate(request) }.join("\n") + "\n"
-    responses = pipe_output("#{bin}/h0-mcp", payload, 0).lines.map { |line| JSON.parse(line) }
+    responses = pipe_output(bin/"h0-mcp", payload, 0).lines.map { |line| JSON.parse(line) }
     assert_equal (1..12).to_a, responses.map { |response| response.fetch("id") }
     assert_equal "0.1.5", responses[0].fetch("result").fetch("serverInfo").fetch("version")
     names = responses[1].fetch("result").fetch("tools").map { |tool| tool.fetch("name") }
