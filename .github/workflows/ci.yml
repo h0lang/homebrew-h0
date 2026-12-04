@@ -62,7 +62,7 @@ jobs:
               else
                 brew tap h0lang/h0 file:///tap
               fi
-              for package in h0-jq h0-mcp h0-grep h0-md h0-redis h0-http; do
+              for package in h0-jq h0-mcp h0-grep h0-md h0-redis h0-http h0; do
                 brew install --formula "h0lang/h0/$package"
                 brew audit --strict --formula "h0lang/h0/$package"
                 brew test "h0lang/h0/$package"
