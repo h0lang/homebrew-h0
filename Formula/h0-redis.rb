@@ -40,7 +40,7 @@ class H0Redis < Formula
       check_resp.call(["PING"], ["+PONG\r\n"])
       check_resp.call(["SET", "h0", "ok"], ["+OK\r\n"])
       check_resp.call(["GET", "h0"], ["$2\r\n", "ok\r\n"])
-      check_resp.call(["HSET", "hash-smoke", "f1", "v1", "f2", "v2"], [":2\r\n"])
+      check_resp.call(%w[HSET hash-smoke f1 v1 f2 v2], [":2\r\n"])
       check_resp.call(["HGET", "hash-smoke", "f1"], ["$2\r\n", "v1\r\n"])
       check_resp.call(["HLEN", "hash-smoke"], [":2\r\n"])
       check_resp.call(["SELECT", "1"], ["+OK\r\n"])
