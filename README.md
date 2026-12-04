@@ -1,6 +1,6 @@
 # H0 Homebrew tap
 
-A project-owned third-party tap for the released h0-jq JSON tool, h0-mcp local MCP server and h0-grep text search on **Linux x86_64**.
+A project-owned third-party tap for h0-jq JSON queries, h0-mcp local tools, h0-grep text search, h0-md Markdown conversion and h0-redis RESP2 storage on **Linux x86_64**.
 
 Install with Homebrew:
 
@@ -38,7 +38,7 @@ The formula pins [h0-mcp 0.1.5](https://github.com/h0lang/h0-mcp/releases/tag/v0
 
 For a client's stdio configuration, use the absolute executable path under `$(brew --prefix h0lang/h0/h0-mcp)/bin/h0-mcp`; see the [client setup guide](https://github.com/h0lang/h0-mcp#connect-an-mcp-client). Client runtimes remain separate from this native executable.
 
-Version 0.1.5 rejects malformed C ABI width lists such as `16` and `1,,4`. The formula test checks implementation version, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings in one session. The Linux CI installs and strictly audits all three formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
+Version 0.1.5 rejects malformed C ABI width lists such as `16` and `1,,4`. The formula test checks implementation version, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings in one session. The Linux CI installs and strictly audits all five formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
 
 ## Native text search
 
@@ -50,3 +50,23 @@ brew test h0lang/h0/h0-grep
 The formula pins [h0-grep 0.2.2](https://github.com/h0lang/h0-grep/releases/tag/v0.2.2) by SHA256 and installs the released Linux x64 executable as `h0-grep`. The formula checks its version, UTF-8 fixed-string output, an extended regular expression, the first-match limit and the no-match exit code. It leaves any existing `grep` command in place.
 
 Version 0.2.2 fixes an exactly 64 MiB unterminated record being rejected at EOF. The native release has separate capacity regression evidence; this tap's bounded formula test does not repeat that suite. The tap supports Linux x86_64 and does not provide macOS or ARM executables. This project-owned tap is separate from homebrew/core.
+
+## Native Markdown conversion
+
+~~~sh
+brew install h0lang/h0/h0-md
+brew test h0lang/h0/h0-md
+~~~
+
+The formula pins [h0-md 0.1.2](https://github.com/h0lang/h0-md/releases/tag/v0.1.2) by SHA256. Its bounded test compares exact HTML from the same UTF-8 BOM Markdown sample supplied as a file and on stdin. It does not assume a version-banner option or repeat the full CommonMark suite.
+
+## Native RESP2 fixture
+
+~~~sh
+brew install h0lang/h0/h0-redis
+brew test h0lang/h0/h0-redis
+~~~
+
+The formula pins [h0-redis 0.2.0](https://github.com/h0lang/h0-redis/releases/tag/v0.2.0) by SHA256. Without arguments it starts on a loopback ephemeral port and prints the port. The test owns only that temporary process: ten exact RESP comparisons cover PING/SET/GET, Hash fields and database selection/isolation. Startup and requests have timeouts; cleanup closes IO, sends TERM, waits up to five seconds, then escalates to KILL and reaps when needed. This formula adds no persistent service and does not run the full upstream server suite.
+
+These additions remain Linux x86_64 only. They do not provide macOS or ARM binaries, homebrew/core inclusion, or an external-adoption claim.
