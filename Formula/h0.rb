@@ -28,7 +28,7 @@ class H0 < Formula
     expected = (1..12).map do |month|
       first = Date.new(year, month, 1)
       last = Date.new(year, month, -1).day
-      text = format("      %04d-%02d\nSu Mo Tu We Th Fr Sa\n", year, month)
+      text = format("      %<year>04d-%<month>02d\nSu Mo Tu We Th Fr Sa\n", year: year, month: month)
       text += "   " * first.wday
       (1..last).each do |day|
         text += format("%2d", day)
