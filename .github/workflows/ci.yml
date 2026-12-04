@@ -49,12 +49,22 @@ jobs:
             --env XDG_DATA_HOME=/work/data \
             --env GIT_CONFIG_GLOBAL=/work/gitconfig \
             --env GIT_CONFIG_NOSYSTEM=1 \
+            --env "H0_TAP_REF=${GITHUB_REF}" \
+            --env "H0_TAP_EXPECTED_SHA=${GITHUB_SHA}" \
             "$HOMEBREW_IMAGE" /bin/bash -euo pipefail -c '
               mkdir -p /work/tmp /work/cache /work/logs /work/config /work/data
               printf "[safe]\n\tdirectory = /tap\n" > /work/gitconfig
               brew --version
-              brew tap h0lang/h0 file:///tap
-              brew install --formula h0lang/h0/h0-jq
-              brew audit --strict --formula h0lang/h0/h0-jq
-              brew test h0lang/h0/h0-jq
+              if [ "$H0_TAP_REF" = "refs/heads/main" ]; then
+                brew tap h0lang/h0 https://github.com/h0lang/homebrew-h0
+                test "$(git -C "$(brew --repo h0lang/h0)" rev-parse HEAD)" = "$H0_TAP_EXPECTED_SHA"
+                echo "Published Homebrew tap revision verified: $H0_TAP_EXPECTED_SHA"
+              else
+                brew tap h0lang/h0 file:///tap
+              fi
+              for package in h0-jq h0-mcp; do
+                brew install --formula "h0lang/h0/$package"
+                brew audit --strict --formula "h0lang/h0/$package"
+                brew test "h0lang/h0/$package"
+              done
             '

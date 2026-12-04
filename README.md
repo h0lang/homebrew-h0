@@ -1,6 +1,6 @@
 # H0 Homebrew tap
 
-A project-owned third-party tap for the released h0-jq JSON command-line tool on **Linux x86_64**.
+A project-owned third-party tap for the released h0-jq JSON tool and h0-mcp local MCP server on **Linux x86_64**.
 
 Install with Homebrew:
 
@@ -19,10 +19,23 @@ The package version and executable's --version banner both report **0.2.4**. Thi
 
 ## Validation and support
 
-Installation and strict audit were tested with the pinned official Homebrew Linux amd64 container image. The formula checks array length, Unicode scalar length and sorted object keys. The included Linux-only CI workflow installs the release, runs strict audit and executes all three formula checks. It does not build h0-jq from source.
+The Linux-only CI uses a pinned official Homebrew Linux amd64 container to install each released executable, run strict audit and execute its formula checks. The jq checks cover array length, Unicode scalar length and sorted object keys; MCP checks are described below. Neither formula builds its executable from source.
 
 The released Windows and Linux binaries also passed the [12 key regressions associated with the fix](https://github.com/h0lang/h0-jq/pull/9). This tap's installation proof is containerized Linux only; it does not establish native macOS or native Windows support. Homebrew, its runtime and client dependencies are separate from the downloaded executable.
 
 This is maintained by Project H0. It is not homebrew/core inclusion or Homebrew endorsement. Report packaging problems in this tap's GitHub issues; report h0-jq behavior in [h0lang/h0-jq](https://github.com/h0lang/h0-jq/issues).
 
 Prepared with AI assistance. Apache-2.0; see LICENSE. Third-party components retain their own licenses.
+
+## Native MCP server
+
+~~~sh
+brew install h0lang/h0/h0-mcp
+brew test h0lang/h0/h0-mcp
+~~~
+
+The formula pins [h0-mcp 0.1.5](https://github.com/h0lang/h0-mcp/releases/tag/v0.1.5) by SHA256 and installs the released Linux x64 executable as `h0-mcp`. The server reads JSON-RPC messages from stdin and writes responses to stdout. Its four tools provide SHA-256, Base64, H0 source Merkle roots and C ABI layouts.
+
+For a client's stdio configuration, use the absolute executable path under `$(brew --prefix h0lang/h0/h0-mcp)/bin/h0-mcp`; see the [client setup guide](https://github.com/h0lang/h0-mcp#connect-an-mcp-client). Client runtimes remain separate from this native executable.
+
+Version 0.1.5 rejects malformed C ABI width lists such as `16` and `1,,4`. The formula test checks implementation version, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings in one session. The Linux CI installs and strictly audits both formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
