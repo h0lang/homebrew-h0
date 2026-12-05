@@ -1,8 +1,8 @@
 class H0Mcp < Formula
   desc "Native stdio MCP server with four local tools written in H0"
   homepage "https://github.com/h0lang/h0-mcp"
-  url "https://github.com/h0lang/h0-mcp/releases/download/v0.1.6/h0-mcp-linux-x64"
-  sha256 "3e52fae6a8dfedd40a147a51f1a05da75b9b73ee547df1e7d9f677f14c9beff4"
+  url "https://github.com/h0lang/h0-mcp/releases/download/v0.1.7/h0-mcp-linux-x64"
+  sha256 "ce61ac1092f8552d347e12be064d1793ab902bdd3b9129eb7b5e907ac07c5af9"
   license "Apache-2.0"
 
   depends_on arch: :x86_64
@@ -61,7 +61,7 @@ class H0Mcp < Formula
     payload = frames.join("\n") + "\n"
     responses = pipe_output(bin/"h0-mcp", payload, 0).lines.map { |line| JSON.parse(line) }
     assert_equal (1..16).to_a, responses.map { |response| response.fetch("id") }
-    assert_equal "0.1.6", responses[0].fetch("result").fetch("serverInfo").fetch("version")
+    assert_equal "0.1.7", responses[0].fetch("result").fetch("serverInfo").fetch("version")
     names = responses[1].fetch("result").fetch("tools").map { |tool| tool.fetch("name") }
     assert_equal %w[h0_base64 h0_cabi_layout h0_merkle_root h0_sha256], names.sort
     assert_equal [{ "type" => "text", "text" => "SDAh" }], responses[2].fetch("result").fetch("content")
@@ -79,6 +79,6 @@ class H0Mcp < Formula
     (12..15).each do |offset|
       assert_equal({ "jsonrpc" => "2.0", "id" => offset + 1, "result" => {} }, responses[offset])
     end
-    puts "H0 MCP 0.1.6 TOKEN-RICH/65536-BYTE FRAMES AND 2 RECOVERIES PASSED"
+    puts "H0 MCP 0.1.7 TOKEN-RICH/65536-BYTE FRAMES AND 2 RECOVERIES PASSED"
   end
 end
