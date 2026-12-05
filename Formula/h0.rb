@@ -68,7 +68,7 @@ class H0 < Formula
       assert_match "error E103:", stderr
       assert_match "[hint:", stderr
       assert_includes stderr, bad.to_s
-      refute_predicate failed_app, :exist?
+      refute_path_exists failed_app
     end
     puts "Native r3 installed CLI diagnostics passed: check stdout, build/run stderr, exit 2, no artifact"
   end
