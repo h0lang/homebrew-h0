@@ -41,7 +41,7 @@ class H0Mcp < Formula
     ]
     frames = requests.map { |request| JSON.generate(request) }
     [1100, 32_000].each_with_index do |count, index|
-      identifier = 13 + index * 2
+      identifier = 13 + (index * 2)
       request = { jsonrpc: "2.0", id: identifier, method: "ping", ignored: Array.new(count, 0) }
       frame = JSON.generate(request)
       assert_operator frame.bytesize, :<, 65_536
