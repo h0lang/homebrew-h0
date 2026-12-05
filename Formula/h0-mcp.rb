@@ -1,8 +1,8 @@
 class H0Mcp < Formula
   desc "Native stdio MCP server with four local tools written in H0"
   homepage "https://github.com/h0lang/h0-mcp"
-  url "https://github.com/h0lang/h0-mcp/releases/download/v0.1.5/h0-mcp-linux-x64"
-  sha256 "d4be64262405ee9d68ecabb6b7036fee6c3a66e73a399475253311d4bbe61738"
+  url "https://github.com/h0lang/h0-mcp/releases/download/v0.1.6/h0-mcp-linux-x64"
+  sha256 "3e52fae6a8dfedd40a147a51f1a05da75b9b73ee547df1e7d9f677f14c9beff4"
   license "Apache-2.0"
 
   depends_on arch: :x86_64
@@ -39,10 +39,29 @@ class H0Mcp < Formula
       { jsonrpc: "2.0", id: 12, method: "tools/call",
         params: { name: "h0_cabi_layout", arguments: { fields: " 1,\t4,\n8,\r8 " } } },
     ]
-    payload = requests.map { |request| JSON.generate(request) }.join("\n") + "\n"
+    frames = requests.map { |request| JSON.generate(request) }
+    [1100, 32_000].each_with_index do |count, index|
+      identifier = 13 + (index * 2)
+      request = { jsonrpc: "2.0", id: identifier, method: "ping", ignored: Array.new(count, 0) }
+      frame = JSON.generate(request)
+      assert_operator frame.bytesize, :<, 65_536
+      if count == 32_000
+        frame += " " * (65_536 - frame.bytesize)
+        assert_equal 65_536, frame.bytesize
+      end
+      decoded = JSON.parse(frame)
+      assert_equal "2.0", decoded.fetch("jsonrpc")
+      assert_equal identifier, decoded.fetch("id")
+      assert_equal "ping", decoded.fetch("method")
+      assert_equal Array.new(count, 0), decoded.fetch("ignored")
+      frames << frame
+      recovery = { jsonrpc: "2.0", id: identifier + 1, method: "ping" }
+      frames << JSON.generate(recovery)
+    end
+    payload = frames.join("\n") + "\n"
     responses = pipe_output(bin/"h0-mcp", payload, 0).lines.map { |line| JSON.parse(line) }
-    assert_equal (1..12).to_a, responses.map { |response| response.fetch("id") }
-    assert_equal "0.1.5", responses[0].fetch("result").fetch("serverInfo").fetch("version")
+    assert_equal (1..16).to_a, responses.map { |response| response.fetch("id") }
+    assert_equal "0.1.6", responses[0].fetch("result").fetch("serverInfo").fetch("version")
     names = responses[1].fetch("result").fetch("tools").map { |tool| tool.fetch("name") }
     assert_equal %w[h0_base64 h0_cabi_layout h0_merkle_root h0_sha256], names.sort
     assert_equal [{ "type" => "text", "text" => "SDAh" }], responses[2].fetch("result").fetch("content")
@@ -57,5 +76,9 @@ class H0Mcp < Formula
     [6, 8, 10].each do |offset|
       assert_equal({}, responses[offset].fetch("result"))
     end
+    (12..15).each do |offset|
+      assert_equal({ "jsonrpc" => "2.0", "id" => offset + 1, "result" => {} }, responses[offset])
+    end
+    puts "H0 MCP 0.1.6 TOKEN-RICH/65536-BYTE FRAMES AND 2 RECOVERIES PASSED"
   end
 end
