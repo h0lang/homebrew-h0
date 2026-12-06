@@ -85,7 +85,8 @@ class H0Mcp < Formula
       assert_equal({ "jsonrpc" => "2.0", "id" => offset + 1, "result" => {} }, responses[offset])
     end
     assert_equal [{ "type" => "text", "text" => "H0!" }], responses[16].fetch("result").fetch("content")
-    assert_equal({ "code" => -32602, "message" => "Expected canonical standard Base64" }, responses[17].fetch("error"))
+    expected_error = { "code" => -32602, "message" => "Expected canonical standard Base64" }
+    assert_equal expected_error, responses[17].fetch("error")
     assert_equal false, responses[17].key?("result")
     assert_equal({ "jsonrpc" => "2.0", "id" => 19, "result" => {} }, responses[18])
     puts "H0 MCP 0.1.11 TOKEN-RICH/65536-BYTE FRAMES AND 2 RECOVERIES PASSED"
