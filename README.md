@@ -58,7 +58,7 @@ brew install h0lang/h0/h0-md
 brew test h0lang/h0/h0-md
 ~~~
 
-The formula pins [h0-md 0.1.2](https://github.com/h0lang/h0-md/releases/tag/v0.1.2) by SHA256. Its bounded test compares exact HTML from the same UTF-8 BOM Markdown sample supplied as a file and on stdin. It does not assume a version-banner option or repeat the full CommonMark suite.
+The formula pins [h0-md 0.1.3](https://github.com/h0lang/h0-md/releases/tag/v0.1.3) by SHA256. It preserves exact HTML checks for the same UTF-8 BOM sample supplied as a file and on stdin. Four additional checks accept an exactly 64 MiB document in both modes, compare its complete start/end headings, and reject one extra byte. It does not assume a version-banner option or repeat the full native regression harness.
 
 ## Native RESP2 fixture
 
