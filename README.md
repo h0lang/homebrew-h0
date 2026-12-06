@@ -47,9 +47,9 @@ brew install h0lang/h0/h0-grep
 brew test h0lang/h0/h0-grep
 ~~~
 
-The formula pins [h0-grep 0.2.2](https://github.com/h0lang/h0-grep/releases/tag/v0.2.2) by SHA256 and installs the released Linux x64 executable as `h0-grep`. The formula checks its version, UTF-8 fixed-string output, an extended regular expression, the first-match limit and the no-match exit code. It leaves any existing `grep` command in place.
+The formula pins [h0-grep 0.2.3](https://github.com/h0lang/h0-grep/releases/tag/v0.2.3) by SHA256 and installs the released Linux x64 executable as `h0-grep`. The formula checks its version, UTF-8 fixed-string output, an extended regular expression, the first-match limit and the no-match exit code. It leaves any existing `grep` command in place.
 
-Version 0.2.2 fixes an exactly 64 MiB unterminated record being rejected at EOF. The native release has separate capacity regression evidence; this tap's bounded formula test does not repeat that suite. The tap supports Linux x86_64 and does not provide macOS or ARM executables. This project-owned tap is separate from homebrew/core.
+Version 0.2.3 accepts a literal closing bracket as the first bracket-expression item in BRE and ERE. The formula adds bounded checks for negation, POSIX classes and incomplete-class rejection. The exact-limit EOF correction from 0.2.2 is retained. The native release has separate capacity regression evidence; this tap's bounded formula test does not repeat that suite. The tap supports Linux x86_64 and does not provide macOS or ARM executables. This project-owned tap is separate from homebrew/core.
 
 ## Native Markdown conversion
 
