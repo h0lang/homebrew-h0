@@ -34,11 +34,11 @@ brew install h0lang/h0/h0-mcp
 brew test h0lang/h0/h0-mcp
 ~~~
 
-The formula pins [h0-mcp 0.1.6](https://github.com/h0lang/h0-mcp/releases/tag/v0.1.6) by SHA256 and installs the released Linux x64 executable as `h0-mcp`. The server reads JSON-RPC messages from stdin and writes responses to stdout. Its four tools provide SHA-256, Base64, H0 source Merkle roots and C ABI layouts.
+The formula pins [h0-mcp 0.1.11](https://github.com/h0lang/h0-mcp/releases/tag/v0.1.11) by SHA256 and installs the released Linux x64 executable as `h0-mcp`. The server reads JSON-RPC messages from stdin and writes responses to stdout. Its five tools provide SHA-256, Base64 encoding, canonical Base64 decoding into UTF-8 text, H0 source Merkle roots and C ABI layouts.
 
 For a client's stdio configuration, use the absolute executable path under `$(brew --prefix h0lang/h0/h0-mcp)/bin/h0-mcp`; see the [client setup guide](https://github.com/h0lang/h0-mcp#connect-an-mcp-client). Client runtimes remain separate from this native executable.
 
-Version 0.1.6 fixes valid token-rich JSON requests being rejected below the 64 KiB frame limit and retains malformed C ABI width-list rejection. The formula test checks version 0.1.6, four-tool discovery, a Base64 reference, four invalid width lists, two correct layouts and three recovery pings. In the same installed-executable session it also sends two valid token-rich ping frames, one exactly 65,536 bytes before LF, each followed by a recovery ping. Complete response envelopes and IDs must match. This bounded package check is not the full native protocol suite. The Linux CI installs and strictly audits all seven formulas in the pinned official Homebrew container. This does not establish macOS, ARM or desktop-client installation support.
+The formula test checks version 0.1.11, five-tool discovery, Base64 encode/decode references, canonical pad-bit rejection and same-session recovery. It retains four invalid C ABI width lists, two correct layouts and three width-error recovery pings. In the same installed-executable session it also sends two valid token-rich ping frames, one exactly 65,536 bytes before LF, each followed by recovery. All 19 response IDs are checked, with complete envelopes checked for the token-rich and final recovery pings. This bounded package check is separate from the full native protocol suite. The Linux CI installs and strictly audits all seven formulas in the pinned official Homebrew container. The tap supports Linux x86_64.
 
 ## Native text search
 
