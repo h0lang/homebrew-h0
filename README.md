@@ -8,14 +8,14 @@ Install with Homebrew:
 brew install h0lang/h0/h0-jq
 ~~~
 
-The formula downloads the versioned Linux executable from the official [h0-jq v0.2.4 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.4) and verifies its pinned SHA256. It installs the command as h0-jq, alongside any existing jq command.
+The formula downloads the versioned Linux executable from the official [h0-jq v0.2.5 release](https://github.com/h0lang/h0-jq/releases/tag/v0.2.5) and verifies its pinned SHA256. It installs the command as h0-jq, alongside any existing jq command.
 
 ~~~sh
 printf '%s\n' '{"z":1,"a":2}' | h0-jq -c keys
 # ["a","z"]
 ~~~
 
-The package version and executable's --version banner both report **0.2.4**. This patch rejects malformed `--argjson` and `--slurpfile` values instead of silently truncating a value or binding null.
+The package version and executable's --version banner both report **0.2.5**. It includes exact decoded duplicate-key selection and consistent length/integer formatting, while retaining strict JSON binding checks.
 
 ## Validation and support
 
@@ -96,3 +96,5 @@ R3 forwards available native check diagnostics to stderr after a failed `h0 buil
 The [published archive verification](https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-r3-verification-2026-12-05.json) records separate extracted-archive testing. This tap's existing CI installs all seven formulas, runs strict audit and executes their formula checks. Homebrew and POSIX shell utilities remain dependencies; native compiler commands do not require Python or Node.
 
 This project-owned tap supports Linux x86_64. It does not provide macOS or ARM binaries or homebrew/core inclusion.
+
+Fourteen additional installed-command checks exercise seven object-key and length fixtures through stdin and files, including escaped keys, prefix rejection, a long key and a 22,000-scalar Unicode string.
