@@ -1,6 +1,6 @@
 # H0 Homebrew tap
 
-A project-owned third-party tap for the H0 native compiler, h0-jq JSON queries, h0-mcp local tools, h0-grep text search, h0-md Markdown conversion, h0-redis RESP2 storage and h0-http REST fixtures on **Linux x86_64**.
+A project-owned third-party tap for the H0 native compiler, h0-jq JSON queries, h0-mcp local tools, h0-grep text search, h0-md Markdown conversion, h0-redis RESP2 storage, h0-http REST fixtures, h0-sql queries, h0-wasm execution and h0-zip archives on **Linux x86_64**.
 
 Install with Homebrew:
 
@@ -19,7 +19,7 @@ The package version and executable's --version banner both report **0.2.5**. It 
 
 ## Validation and support
 
-The Linux-only CI uses a pinned official Homebrew Linux amd64 container to install each released executable, run strict audit and execute its formula checks. The jq checks cover array length, Unicode scalar length and sorted object keys; MCP checks are described below. The six tool formulas install released executables rather than building from source. The compiler formula installs the released native toolchain bundle and uses it to compile its test programs.
+The Linux-only CI uses a pinned official Homebrew Linux amd64 container to install each released executable, run strict audit and execute its formula checks. The jq checks cover array length, Unicode scalar length and sorted object keys; MCP checks are described below. The nine tool formulas install released executables rather than building from source. The compiler formula installs the released native toolchain bundle and uses it to compile its test programs.
 
 The released Windows and Linux binaries also passed the [12 key regressions associated with the fix](https://github.com/h0lang/h0-jq/pull/9). This tap's installation proof is containerized Linux only; it does not establish native macOS or native Windows support. Homebrew, its runtime and client dependencies are separate from the downloaded executable.
 
@@ -38,7 +38,7 @@ The formula pins [h0-mcp 0.1.11](https://github.com/h0lang/h0-mcp/releases/tag/v
 
 For a client's stdio configuration, use the absolute executable path under `$(brew --prefix h0lang/h0/h0-mcp)/bin/h0-mcp`; see the [client setup guide](https://github.com/h0lang/h0-mcp#connect-an-mcp-client). Client runtimes remain separate from this native executable.
 
-The formula test checks version 0.1.11, five-tool discovery, Base64 encode/decode references, canonical pad-bit rejection and same-session recovery. It retains four invalid C ABI width lists, two correct layouts and three width-error recovery pings. In the same installed-executable session it also sends two valid token-rich ping frames, one exactly 65,536 bytes before LF, each followed by recovery. All 19 response IDs are checked, with complete envelopes checked for the token-rich and final recovery pings. This bounded package check is separate from the full native protocol suite. The Linux CI installs and strictly audits all seven formulas in the pinned official Homebrew container. The tap supports Linux x86_64.
+The formula test checks version 0.1.11, five-tool discovery, Base64 encode/decode references, canonical pad-bit rejection and same-session recovery. It retains four invalid C ABI width lists, two correct layouts and three width-error recovery pings. In the same installed-executable session it also sends two valid token-rich ping frames, one exactly 65,536 bytes before LF, each followed by recovery. All 19 response IDs are checked, with complete envelopes checked for the token-rich and final recovery pings. This bounded package check is separate from the full native protocol suite. The Linux CI installs and strictly audits all ten formulas in the pinned official Homebrew container. The tap supports Linux x86_64.
 
 ## Native text search
 
@@ -93,8 +93,23 @@ Package **0.1.1.3** pins the [v0.1.1 native bundle, revision r3](https://github.
 
 R3 forwards available native check diagnostics to stderr after a failed `h0 build` or `h0 run`, preserving the compilation status and source context. The formula tests the installed wrapper with an unknown call: check reports E103 and a hint on stdout, while build and run keep exit code 2, leave stdout empty, emit their diagnostic on stderr and leave no failed executable. Positive checks compile the bundled calendar, compare its complete 2026 output against Ruby Date, and compile a UTF-8 Markdown example using automatic installed module routing.
 
-The [published archive verification](https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-r3-verification-2026-12-05.json) records separate extracted-archive testing. This tap's existing CI installs all seven formulas, runs strict audit and executes their formula checks. Homebrew and POSIX shell utilities remain dependencies; native compiler commands do not require Python or Node.
+The [published archive verification](https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-r3-verification-2026-12-05.json) records separate extracted-archive testing. This tap's existing CI installs all ten formulas, runs strict audit and executes their formula checks. Homebrew and POSIX shell utilities remain dependencies; native compiler commands do not require Python or Node.
 
 This project-owned tap supports Linux x86_64. It does not provide macOS or ARM binaries or homebrew/core inclusion.
 
 Fourteen additional installed-command checks exercise seven object-key and length fixtures through stdin and files, including escaped keys, prefix rejection, a long key and a 22,000-scalar Unicode string.
+
+## SQL, WebAssembly and ZIP utilities
+
+~~~sh
+brew install h0lang/h0/h0-sql h0lang/h0/h0-wasm h0lang/h0/h0-zip
+brew test h0lang/h0/h0-sql
+brew test h0lang/h0/h0-wasm
+brew test h0lang/h0/h0-zip
+~~~
+
+These three formulas pin the official v0.1.0 Linux x64 release executables by SHA256. They provide the commands `h0-sql`, `h0-wasm` and `h0-zip` without replacing `sqlite3`, another WASM runtime or `zip`. Read each source project for its implemented subset and limits.
+
+The bounded SQL check creates a table, inserts two rows and compares complete ordered JSON output. The WebAssembly check writes a 39-byte module, invokes its exported function and checks inspection output. The ZIP check creates a DEFLATE archive, verifies it, compares the complete extracted text and checks the JSON listing against Ruby's CRC-32 reference.
+
+CI installs, strictly audits and tests all ten formulas: the native compiler and nine utilities. This remains a project-owned Linux x86_64 tap; Homebrew and its runtime are separate prerequisites. These checks do not establish full format compatibility or performance. The [r11 portable bundle and scoped verification](https://github.com/h0lang/h0/releases/tag/v0.1.1) provide an alternative direct download for all nine utilities.
