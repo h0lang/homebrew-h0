@@ -29,6 +29,5 @@ class H0Grep < Formula
       output = shell_output("#{bin}/h0-grep -E '#{pattern}' records.txt 2>&1", 2)
       assert_match "invalid regular expression", output
     end
-
   end
 end
