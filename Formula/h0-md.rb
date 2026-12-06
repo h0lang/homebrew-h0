@@ -29,8 +29,8 @@ class H0Md < Formula
     html = "<h1>Start</h1>\n<h1>End</h1>\n"
     assert_equal html, shell_output("#{bin}/h0-md capacity.md")
     assert_equal html, pipe_output(bin/"h0-md", data, 0)
-    capacity.write(data + " ")
-    assert_equal "", shell_output("#{bin}/h0-md capacity.md", 2)
+    (testpath/"oversize.md").write(data + " ")
+    assert_equal "", shell_output("#{bin}/h0-md oversize.md", 2)
     assert_equal "", pipe_output(bin/"h0-md", data + " ", 2)
     puts "H0 MD 0.1.3 EXACT-CAP STDIN/FILE AND OVERSIZE REJECTION PASSED"
   end
