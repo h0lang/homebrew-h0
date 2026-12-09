@@ -4,9 +4,9 @@ require "open3"
 class H0 < Formula
   desc "Native H0 programming language compiler and bundled source tools"
   homepage "https://github.com/h0lang/h0"
-  url "https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-linux-x64-2026-12-05-r3.tar.gz"
-  version "0.1.1.3"
-  sha256 "b765189a2bcb00de568fc14412e799ac76736f257d3627b8ae805dbb3ab8b5f7"
+  url "https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-linux-x64-2026-12-09-r4.tar.gz"
+  version "0.1.1.4"
+  sha256 "59f6e62617e349f43fd4ad2180dda558619ce801a52b2c530ffcc0c8c14adab6"
   license "Apache-2.0"
 
   depends_on arch: :x86_64
@@ -70,6 +70,16 @@ class H0 < Formula
       assert_includes stderr, bad.to_s
       refute_path_exists failed_app
     end
-    puts "Native r3 installed CLI diagnostics passed: check stdout, build/run stderr, exit 2, no artifact"
+    [
+      [["--json"], "unknown option: --json"],
+      [["--target"], "missing value for --target"],
+      [["--target", "bogus", "--target", "linux"], "unknown target: bogus"],
+    ].each do |arguments, message|
+      stdout, stderr, status = Open3.capture3((bin/"h0").to_s, "check", calendar.to_s, *arguments)
+      assert_equal 2, status.exitstatus
+      assert_empty stdout
+      assert_match message, stderr
+    end
+    puts "Native r4 installed CLI diagnostics and strict check arguments passed"
   end
 end
